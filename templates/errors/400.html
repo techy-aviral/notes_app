@@ -1,0 +1,64 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>400 - Bad Request</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        text-align: center;
+        color: #1e293b;
+      }
+      .card {
+        background: white;
+        padding: 50px 30px;
+        border-radius: 16px;
+        max-width: 480px;
+        width: 90%;
+        box-shadow: 0 10px 35px #0000000d;
+      }
+      h1 {
+        font-size: 76px;
+        margin: 0;
+        color: #f59e0b;
+      }
+      h2 {
+        margin: 10px 0;
+      }
+      p {
+        color: #64748b;
+        line-height: 1.6;
+      }
+      a {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 24px;
+        background: #1e293b;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>400</h1>
+      <h2>Bad Request</h2>
+      <p>
+        {{ error or "The request could not be understood. Please check your
+        input and try again." }}
+      </p>
+      <a href="/">Go Home</a>
+    </div>
+  </body>
+</html>
