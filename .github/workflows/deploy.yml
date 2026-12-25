@@ -23,15 +23,15 @@ jobs:
           REDIS_URL: ${{ secrets.REDIS_URL }}
           ENVIRONMENT: production
         run: |
-           fastapi cloud env set --secret DATABASE_URL "$DATABASE_URL"
-           fastapi cloud env set --secret REDIS_URL "$REDIS_URL"
-           fastapi cloud env set ENVIRONMENT "$ENVIRONMENT"
+           uv run fastapi cloud env set --secret DATABASE_URL "$DATABASE_URL"
+           uv run fastapi cloud env set --secret REDIS_URL "$REDIS_URL"
+           uv run fastapi cloud env set ENVIRONMENT "$ENVIRONMENT"
 
       - name: Deploy to FastAPI Cloud
         env:
           FASTAPI_CLOUD_TOKEN: ${{ secrets.FASTAPI_CLOUD_TOKEN }}
           FASTAPI_CLOUD_APP_ID: ${{ secrets.FASTAPI_CLOUD_APP_ID }}
-        run: fastapi deploy
+        run: uv run fastapi deploy
         
 
   
